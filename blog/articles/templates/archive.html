@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Архив статей</title>
+    <link rel="stylesheet" href="{% static 'css/article.css' %}">
+</head>
+<body class="archive">
+    <header class="header">
+        <img src="{% static 'articles/img/logo.svg' %}" alt="Django public blog">
+        <nav class="header-actions">
+            <a class="all-articles" href="{% url 'register' %}">Регистрация</a>
+            {% if user.is_authenticated %}
+                <span class="header-user">{{ user.username }}</span>
+            {% else %}
+                <a class="all-articles" href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </nav>
+    </header>
+    {% if messages %}
+        <div class="flash-messages">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    <main class="archive-content">
+        {% if user.is_authenticated %}
+            <p class="archive-action"><a href="{% url 'create_post' %}">Написать статью</a></p>
+        {% endif %}
+        {% for post in posts %}
+            <article class="one-post">
+                <h2 class="post-title"><a href="{% url 'get_article' post.id %}">{{ post.title }}</a></h2>
+                <div class="article-info">
+                    <div class="article-author">{{ post.author.get_full_name|default:post.author.username }}</div>
+                    <div class="article-created-date">{{ post.created_date|date:'j E Y' }}</div>
+                </div>
+                <p class="article-text">{{ post.get_excerpt }}</p>
+            </article>
+        {% empty %}
+            <p>Пока нет статей.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>

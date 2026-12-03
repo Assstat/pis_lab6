@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — Django public blog</title>
+    <link rel="stylesheet" href="{% static 'css/article.css' %}">
+    <link rel="stylesheet" href="{% static 'css/account.css' %}">
+</head>
+<body class="account-page">
+    <header class="header">
+        <img src="{% static 'articles/img/logo.svg' %}" alt="Django public blog">
+        <nav class="header-actions">
+            <a class="all-articles" href="{% url 'archive' %}">Все статьи</a>
+            <a class="all-articles" href="{% url 'register' %}">Регистрация</a>
+        </nav>
+    </header>
+    <main class="account-content">
+        <h1>Вход</h1>
+        {% if messages %}
+            <ul class="form-messages">
+                {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        {% if form.errors %}
+            <ul class="form-errors">
+                {% for error in form.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        <form method="post" class="account-form">
+            {% csrf_token %}
+            <label for="username">Логин</label>
+            <input id="username" type="text" name="username" autocomplete="username" value="{{ form.username }}" placeholder="Логин">
+
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" placeholder="Пароль">
+
+            <button type="submit">Войти</button>
+        </form>
+    </main>
+</body>
+</html>

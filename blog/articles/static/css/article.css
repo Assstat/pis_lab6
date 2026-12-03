@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 22px 0 40px;
+    background: #1abc9c;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #ffffff;
+}
+
+.header img {
+    display: block;
+    width: 318px;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.archive .header {
+    position: relative;
+    width: 960px;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+}
+
+.archive .header-actions {
+    position: absolute;
+    top: 14px;
+    right: 0;
+}
+
+.archive-content,
+.article-content,
+.article .header {
+    width: 960px;
+    max-width: calc(100% - 32px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.archive-content {
+    margin-top: 24px;
+}
+
+.one-post {
+    margin-bottom: 28px;
+}
+
+.post-title {
+    margin: 0 0 10px;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.post-title a {
+    color: #ffffff;
+}
+
+.article-info {
+    overflow: hidden;
+    margin: 0 0 14px;
+    font-weight: bold;
+}
+
+.article-author {
+    float: left;
+    width: 50%;
+}
+
+.article-created-date {
+    text-align: right;
+    font-style: italic;
+}
+
+.article-text {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.archive-action {
+    margin: 0 0 24px;
+    text-align: right;
+}
+
+.archive-action a {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.article .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+.article .header img {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.all-articles {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.header-user {
+    font-weight: bold;
+}
+
+.flash-messages {
+    width: 960px;
+    max-width: calc(100% - 32px);
+    margin: 12px auto;
+    font-weight: bold;
+}
+
+.flash-messages p {
+    margin: 0;
+}
+
+.article-content .post-title {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+    .header img {
+        width: min(318px, calc(100% - 32px));
+    }
+
+    .article .header {
+        gap: 16px;
+    }
+
+    .archive .header-actions {
+        position: static;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .article .header img {
+        width: min(250px, 65%);
+    }
+
+    .post-title {
+        font-size: 25px;
+    }
+}

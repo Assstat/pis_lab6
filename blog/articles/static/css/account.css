@@ -1,0 +1,71 @@
+.account-page .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 960px;
+    max-width: calc(100% - 32px);
+    margin: 0 auto 32px;
+}
+
+.account-page .header img {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.account-content {
+    width: 520px;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+}
+
+.account-content h1 {
+    margin: 0 0 24px;
+    font-size: 32px;
+}
+
+.account-form {
+    display: grid;
+    gap: 12px;
+}
+
+.account-form label {
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+.account-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, .12);
+    color: #ffffff;
+    font: inherit;
+}
+
+.account-form input::placeholder {
+    color: rgba(255, 255, 255, .8);
+}
+
+.account-form button {
+    justify-self: start;
+    margin-top: 8px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 5px;
+    background: #147c6c;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.account-form button:hover {
+    background: #0f6558;
+}
+
+.form-errors,
+.form-messages {
+    margin: 0 0 16px;
+    padding-left: 22px;
+    font-weight: bold;
+}
